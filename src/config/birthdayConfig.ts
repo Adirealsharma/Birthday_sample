@@ -33,7 +33,7 @@ export const birthdayConfig = {
   ending: {
     next: "One last surprise",
     greeting: "The world is a little better with you in it.",
-    birthday: "Happy Birthday, Atharvaaaaa.",
+    birthday: "Happy Birthday, Atharvaaaa.",
     hint: "Choose a star to find a little note.",
     farewell: "Mission accomplished! Hope we made you smile.",
     replay: "Replay the story",
