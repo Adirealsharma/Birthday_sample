@@ -33,6 +33,14 @@ Edit [src/config/birthdayConfig.ts](src/config/birthdayConfig.ts). Use plain tex
 
 Check the actual recipient name and letter at phone width before publishing. Everything included in the client bundle can be read by a visitor, including unopened messages. Keep secrets and sensitive information out of the project. The noindex tag discourages indexing but does not restrict access.
 
+## Optional candle microphone
+
+Open the site over HTTPS or localhost. Phone browsers visiting an HTTP LAN address can still use **Blow out candles manually**. The Vercel Permissions-Policy allows microphone requests only from this origin. Keep that policy when changing hosts.
+
+Choose **Use microphone**, allow access, wait quietly for about one second, then blow gently toward the microphone for a second or two. The soundtrack fades down while listening. The browser analyzes input locally without recording, uploading or saving audio. Stop listening, finish manually, switch tabs or wait 30 seconds to end the session. Relighting never reopens the microphone automatically.
+
+For device QA, try Android Chrome and iPhone Safari with both allowed and denied permissions. Check that the microphone indicator clears after completion or cancellation and music fades back. Browser tests use synthetic input and cannot measure physical microphone sensitivity.
+
 ## Artwork and audio
 
 - [src/assets](src/assets) contains the layered SVG artwork and paper texture. [Teddy.tsx](src/components/Teddy.tsx) uses the same [BearArt.tsx](src/assets/BearArt.tsx) across chapters. Preserve its 320 × 320 view box and animation layer classes when replacing it.

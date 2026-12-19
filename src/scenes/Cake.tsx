@@ -1,6 +1,7 @@
 import { useAudio } from "../hooks/useAudio";
 import { useState, useRef, useEffect } from "react";
-import { Wind, Mail, RotateCcw, Heart } from "lucide-react";
+import { useBlowing } from "../hooks/useBlowing";
+import { Mic, MicOff, Wind, Mail, RotateCcw, Heart } from "lucide-react";
 import confetti from "canvas-confetti";
 import { birthdayConfig as config } from "../config/birthdayConfig";
 import { Lights } from "../assets/PartyArt";
@@ -31,34 +32,23 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
     if (still) burst.current?.reset();
   }, [still]);
   const { playEffect } = useAudio();
-  function wish() {
-    playEffect("blow");
+  const mic = useBlowing(room, () => wish(false));
+  function wish(manual: boolean) {
+    if (playing) return;
+    if (manual) {
+      mic.stop();
+      playEffect("blow");
+    }
     const root = room.current!;
     const find = (s: string) => root.querySelectorAll(s);
     start((t) => {
-      t.to(find(".ember"), {
-        scale: 0,
-        opacity: 0,
-        transformOrigin: "50% 65%",
-        duration: 0.45,
-        stagger: 0.16,
-        ease: "power2.in",
-      });
-      find(".smoke").forEach((trail, i) => {
-        const when = 0.36 + i * 0.16;
-        t.fromTo(
-          trail,
-          { strokeDasharray: "90", strokeDashoffset: 90, opacity: 0.8 },
-          { strokeDashoffset: 0, duration: 0.65 },
-          when,
-        ).to(
-          trail,
-          { opacity: 0, y: -32, x: i % 2 ? 7 : -9, duration: 0.83 },
-          when + 0.36,
-        );
-      });
-      t.to(find(".nightfall"), { opacity: 0.43, duration: 0.65 }, 0.75)
-        .to(find(".nightfall"), { opacity: 0, duration: 0.8 }, 1.54)
+      const remaining = manual ? 5 - mic.out : 0;
+      for (let i = 1; i <= remaining; i++) {
+        t.call(() => mic.setOut(mic.out + i), [], 0.12 + i * 0.16);
+      }
+      const dark = 0.12 + remaining * 0.16;
+      t.to(find(".nightfall"), { opacity: 0.43, duration: 0.5 }, dark)
+        .to(find(".nightfall"), { opacity: 0, duration: 0.8 }, dark + 0.72)
         .call(
           () => {
             if (still || t.progress() === 1) return;
@@ -111,11 +101,11 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
         <div className="cloth" aria-hidden />
         <div className="cake-bear">
           <CuriousTeddy
-            disabled={playing}
+            disabled={playing || mic.active}
             pose={phase === "cheer" || done ? "celebrate" : "idle"}
           />
         </div>
-        <CakeArt />
+        <CakeArt out={mic.out} />
       </div>
       <div className="wish-actions">
         {done ? (
@@ -130,15 +120,28 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
             </button>
           </>
         ) : (
-          <button
-            autoFocus
-            disabled={playing}
-            className="hello rounded-full"
-            onClick={wish}
-          >
-            <Wind size={21} />
-            {copy.blow}
-          </button>
+          <>
+            {mic.supported && (
+              <button
+                className="hello rounded-full"
+                disabled={playing}
+                onClick={mic.active ? mic.stop : mic.listen}
+              >
+                {mic.active ? <MicOff size={19} /> : <Mic size={19} />}
+                {mic.active ? copy.stopMic : copy.mic}
+              </button>
+            )}
+            <button
+              autoFocus
+              disabled={playing}
+              className={mic.supported ? "relight" : "hello rounded-full"}
+              onClick={() => wish(true)}
+            >
+              <Wind size={19} />
+              {copy.blow}
+            </button>
+            <small role="status">{copy.hints[mic.status]}</small>
+          </>
         )}
       </div>
       <div className="nightfall" aria-hidden />

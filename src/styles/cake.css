@@ -75,15 +75,89 @@
 .flame {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: flicker 1s infinite alternate ease-in-out;
+  animation: wind-flicker 1s infinite alternate ease-in-out;
 }
 .wish-actions {
-  height: 116px;
+  height: 142px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   padding-top: 5px;
+}
+.wish-actions small {
+  font-size: clamp(13px, 3vw, 16px);
+  line-height: 1.2;
+  color: #57342e;
+  background: #fff6e2ed;
+  border-radius: 15px;
+  padding: 3px 9px;
+}
+.wish-actions small:empty {
+  display: none;
+}
+.wish-actions .hello {
+  min-height: 44px;
+}
+.wind-flame {
+  transform-origin: 0 -10px;
+  transform: skewX(calc(var(--wind, 0) * -36deg))
+    scaleY(calc(1 - var(--wind, 0) * 0.35));
+}
+
+@keyframes wind-flicker {
+  from {
+    transform: skewX(calc(-4deg - var(--wind, 0) * 8deg)) scale(0.96, 1.04);
+  }
+  45% {
+    transform: skewX(5deg) scale(1.09, 0.87);
+  }
+  70% {
+    transform: skewX(-5deg) scale(0.91, 1.1);
+  }
+  to {
+    transform: skewX(3deg) scale(1.04, 0.96);
+  }
+}
+.spent .ember {
+  opacity: 0;
+  transform-origin: 0 -10px;
+  transform: scale(0.05);
+  transition:
+    transform 0.14s ease-in,
+    opacity 0.15s;
+}
+.spent .smoke {
+  stroke-linecap: round;
+  stroke-dasharray: 90;
+  animation: wisp 1.45s ease-out both;
+}
+.spent:nth-child(even) .smoke {
+  --drift: -12px;
+}
+@keyframes wisp {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 90;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  54% {
+    stroke-dashoffset: 0;
+    opacity: 0.44;
+  }
+  100% {
+    stroke-dashoffset: -68;
+    transform: translate(var(--drift, 11px), -35px) scaleX(1.32);
+    opacity: 0;
+  }
+}
+[data-still="true"] .wind-flame {
+  transform: none;
+}
+[data-still="true"] .spent .smoke {
+  opacity: 0;
 }
 .wish-actions button,
 .cake-link {
@@ -129,6 +203,17 @@
   background: #200f29;
   opacity: 0;
 }
+.cheer .cake-bear {
+  animation: wish-dance 0.55s ease-in-out 2;
+}
+@keyframes wish-dance {
+  25% {
+    transform: translateY(-4%) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-2%) rotate(5deg);
+  }
+}
 .clap .bear-arm {
   animation: clapping 0.32s ease-in-out 3;
   transform-origin: 76px 194px;
@@ -140,21 +225,6 @@
   }
   50% {
     transform: translate(-13px, -3px) rotate(74deg);
-  }
-}
-@keyframes flicker {
-  0%,
-  100% {
-    transform: skewX(-3deg) scale(0.97, 1.03);
-  }
-  23% {
-    transform: skewX(6deg) scale(1.08, 0.88);
-  }
-  43% {
-    transform: skewX(-5deg) scale(0.9, 1.12);
-  }
-  72% {
-    transform: skewX(3deg) scale(1.03, 0.98);
   }
 }
 @keyframes letter-arrives {

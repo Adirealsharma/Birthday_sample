@@ -22,6 +22,7 @@ export function createPlayer() {
   let wanted = "",
     muteTimer = 0,
     duckTimer = 0,
+    listening = false,
     ducked = false,
     lastCue = -Infinity,
     epoch = 0;
@@ -55,8 +56,8 @@ export function createPlayer() {
           : settings.musicVolume;
     fade(
       music,
-      volume * (ducked ? settings.duckFactor : 1),
-      ducked ? 0.14 : 0.8,
+      listening ? 0 : volume * (ducked ? settings.duckFactor : 1),
+      listening || ducked ? 0.14 : 0.8,
     );
   }
   async function select() {
@@ -179,6 +180,10 @@ export function createPlayer() {
     void ctx.close().catch(() => {});
   }
   return {
+    setListening(active: boolean) {
+      listening = active;
+      mix();
+    },
     enable,
     mute,
     visit,

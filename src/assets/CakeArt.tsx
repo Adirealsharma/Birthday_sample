@@ -20,10 +20,11 @@ function Berry({ x, y, angle }: { x: number; y: number; angle: number }) {
     </g>
   );
 }
-function Candle({ i }: { i: number }) {
+function Candle({ i, spent }: { i: number; spent: boolean }) {
   const wax = ["#e88690", "#98b79a", "#f7bc57", "#b8a5cf", "#e88690"];
   return (
     <g
+      className={spent ? "spent" : "burning"}
       transform={
         "translate(" + (104 + 48 * i) + " " + (92 + Math.abs(2 - i) * 9) + ")"
       }
@@ -47,20 +48,22 @@ function Candle({ i }: { i: number }) {
       ))}
       <path d="M0 0V-14" stroke="#674034" strokeWidth="3" />
       <g className="ember">
-        <circle cy="-30" r="69" fill="url(#halo)" stroke="none" />
-        <g
-          className="flame"
-          style={{
-            animationDuration: 0.64 + i * 0.119 + "s",
-            animationDelay: -i * 0.37 + "s",
-          }}
-          stroke="none"
-        >
-          <path
-            d="M0 -10C-26 -14 -6 -38 2 -56C4 -39 27 -16 0 -10"
-            fill="url(#fire)"
-          />
-          <path d="M0 -10Q-13 -13 0 -36Q14 -13 0 -10" fill="#fffce0" />
+        <g className="wind-flame">
+          <circle cy="-30" r="69" fill="url(#halo)" stroke="none" />
+          <g
+            className="flame"
+            style={{
+              animationDuration: 0.64 + i * 0.119 + "s",
+              animationDelay: -i * 0.37 + "s",
+            }}
+            stroke="none"
+          >
+            <path
+              d="M0 -10C-26 -14 -6 -38 2 -56C4 -39 27 -16 0 -10"
+              fill="url(#fire)"
+            />
+            <path d="M0 -10Q-13 -13 0 -36Q14 -13 0 -10" fill="#fffce0" />
+          </g>
         </g>
       </g>
       <path
@@ -76,7 +79,7 @@ function Candle({ i }: { i: number }) {
     </g>
   );
 }
-export default function CakeArt() {
+export default function CakeArt({ out }: { out: number }) {
   return (
     <svg
       className="shortcake"
@@ -130,7 +133,7 @@ export default function CakeArt() {
       />
       <ellipse cx="200" cy="174" rx="158" ry="39" fill="#fff6de" />
       {[0, 1, 2, 3, 4].map((i) => (
-        <Candle key={i} i={i} />
+        <Candle spent={i < out} key={i} i={i} />
       ))}
       {Array.from({ length: 19 }, (_, i) => (
         <ellipse

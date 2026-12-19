@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import type { Effect } from "../audio/player";
 export const SoundContext = createContext<{
   enabled: boolean;
+  setListening: (active: boolean) => void;
   toggle: () => void;
   playEffect: (name: Effect) => void;
   beginBirthday: () => void;
