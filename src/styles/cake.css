@@ -85,6 +85,21 @@
   gap: 8px;
   padding-top: 5px;
 }
+.mic-level {
+  width: 36px;
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #e1c1a3;
+}
+.mic-level i {
+  display: block;
+  height: 100%;
+  background: #875045;
+  transform-origin: left;
+  transform: scaleX(var(--mic-level, 0));
+  transition: transform 70ms linear;
+}
 .wish-actions small {
   font-size: clamp(13px, 3vw, 16px);
   line-height: 1.2;

@@ -128,6 +128,11 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
                 onClick={mic.active ? mic.stop : mic.listen}
               >
                 {mic.active ? <MicOff size={19} /> : <Mic size={19} />}
+                {(mic.status === "listening" || mic.status === "silent") && (
+                  <span className="mic-level" aria-hidden="true">
+                    <i />
+                  </span>
+                )}
                 {mic.active ? copy.stopMic : copy.mic}
               </button>
             )}

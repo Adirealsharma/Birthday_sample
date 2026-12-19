@@ -4,6 +4,7 @@ const copy = config.cake;
 declare global {
   interface Window {
     requests: number;
+    steps: number[];
     capture: MediaStream;
     generator: AudioContext;
     wind: GainNode;
@@ -38,7 +39,15 @@ test.use({
   hasTouch: true,
   isMobile: true,
 });
-for (const mode of ["listen", "deny", "late", "missing"] as const) {
+for (const mode of [
+  "listen",
+  "soft",
+  "rumble",
+  "filtered",
+  "deny",
+  "late",
+  "missing",
+] as const) {
   test("candle microphone " + mode, async ({ page }, info) => {
     test.setTimeout(65000);
     const errors: string[] = [];
@@ -67,10 +76,10 @@ for (const mode of ["listen", "deny", "late", "missing"] as const) {
         noise.buffer = buf;
         noise.loop = true;
         const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 1850;
+        filter.type = mode === "filtered" ? "highpass" : "lowpass";
+        filter.frequency.value = mode === "rumble" ? 260 : 1850;
         window.wind = ctx.createGain();
-        window.wind.gain.value = 0.025;
+        window.wind.gain.value = mode === "listen" ? 0.025 : 0.001;
         noise.connect(filter).connect(window.wind).connect(output);
         noise.start();
         const osc = ctx.createOscillator();
@@ -95,6 +104,17 @@ for (const mode of ["listen", "deny", "late", "missing"] as const) {
     else await page.getByText(copy.mic).tap();
     if (mode === "deny")
       await expect(page.getByText(copy.hints.denied)).toBeVisible();
+    if (mode === "soft" || mode === "filtered" || mode === "rumble") {
+      await expect(page.getByText(copy.hints.listening)).toBeVisible();
+      await page.waitForTimeout(500);
+      await expect(page.locator(".spent")).toHaveCount(0);
+      await page.evaluate((mode) => {
+        window.wind.gain.value = mode === "soft" ? 0.032 : 0.22;
+      }, mode);
+      await expect(page.locator(".spent")).toHaveCount(5, { timeout: 3600 });
+      expect(await track()).toBe("ended");
+      await page.getByText(copy.relight).click();
+    }
     if (mode === "listen") {
       await expect(page.getByText(copy.hints.listening)).toBeVisible();
       await page.screenshot({ path: info.outputPath("listening.jpg") });
@@ -108,16 +128,32 @@ for (const mode of ["listen", "deny", "late", "missing"] as const) {
       await page.waitForTimeout(1300);
       await expect(page.locator(".spent")).toHaveCount(0);
       await page.evaluate(() => {
+        window.steps = [];
+        const observer = new MutationObserver(() => {
+          const count = document.querySelectorAll(".spent").length;
+          if (count !== window.steps.at(-1)) window.steps.push(count);
+          if (count === 5) observer.disconnect();
+        });
+        observer.observe(document.querySelector(".shortcake")!, {
+          attributes: true,
+          attributeFilter: ["class"],
+          subtree: true,
+        });
         window.wind.gain.value = 0.55;
       });
-      await expect(page.locator(".spent").first()).toBeAttached();
-      expect(await page.locator(".spent").count()).toBeLessThan(5);
+      await expect
+        .poll(() => page.evaluate(() => window.steps))
+        .toEqual([1, 2, 3, 4, 5]);
       await expect(page.locator(".spent")).toHaveCount(5);
       expect(await track()).toBe("ended");
       await expect(page.getByText(copy.blessing)).toBeVisible();
       await page.getByText(copy.relight).click();
       await expect(page.locator(".burning")).toHaveCount(5);
       await page.getByText(copy.mic).tap();
+      await page.evaluate(() => {
+        window.wind.gain.value = 0;
+      });
+      await expect(page.getByText(copy.hints.silent)).toBeVisible();
       await page.getByText(copy.stopMic).tap();
       expect(await track()).toBe("ended");
     }

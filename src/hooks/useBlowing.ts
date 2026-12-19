@@ -15,6 +15,7 @@ type Status =
   | "listening"
   | "denied"
   | "unavailable"
+  | "silent"
   | "quiet";
 export function useBlowing(
   room: RefObject<HTMLDivElement | null>,
@@ -34,7 +35,10 @@ export function useBlowing(
     navigator.mediaDevices?.getUserMedia
   );
   const active =
-    status === "asking" || status === "calibrating" || status === "listening";
+    status === "asking" ||
+    status === "calibrating" ||
+    status === "listening" ||
+    status === "silent";
   function stop() {
     cleanup.current?.();
     setStatus("idle");
@@ -69,6 +73,7 @@ export function useBlowing(
       source?.disconnect();
       if (ctx) void ctx.close().catch(() => {});
       room.current?.style.removeProperty("--wind");
+      room.current?.style.removeProperty("--mic-level");
       setListening(false);
     }
     function fail(reason: Status) {
@@ -86,7 +91,7 @@ export function useBlowing(
       timer = window.setTimeout(() => fail("quiet"), 30000);
       const input = await navigator.mediaDevices.getUserMedia({
         audio: {
-          echoCancellation: true,
+          echoCancellation: false,
           noiseSuppression: false,
           autoGainControl: false,
         },
@@ -114,6 +119,9 @@ export function useBlowing(
       let last = begin,
         wind = 0,
         steady = 0,
+        gap = 0,
+        silent = 0,
+        showSilent = false,
         progress = 0,
         exhausted = out,
         listening = false;
@@ -128,18 +136,27 @@ export function useBlowing(
             listening = true;
             setStatus("listening");
           }
-          const strength = meter(false);
+          const { strength, level } = meter(false);
+          room.current?.style.setProperty("--mic-level", level.toFixed(3));
+          silent = level < 0.035 ? silent + dt : 0;
+          if (showSilent !== silent > 2200) {
+            showSilent = silent > 2200;
+            setStatus(showSilent ? "silent" : "listening");
+          }
           wind += (strength - wind) * (1 - Math.exp(-dt / 85));
           room.current?.style.setProperty("--wind", wind.toFixed(3));
-          steady = Math.min(
-            360,
-            Math.max(0, steady + (strength ? dt : -dt * 3)),
-          );
-          if (steady >= 255 && strength)
-            progress += dt * (0.55 + 0.65 * strength);
-          if (!steady) progress = 0;
-          if (progress >= 190) {
-            progress -= 190;
+          // Brief gaps between noisy frames are common on processed phone inputs.
+          gap = strength ? 0 : gap + dt;
+          if (gap > 130) {
+            steady = 0;
+            progress = 0;
+          }
+          if (strength) {
+            steady += dt;
+            if (steady >= 165) progress += dt * (0.72 + 0.55 * strength);
+          }
+          if (progress >= 128) {
+            progress -= 128;
             setOut(++exhausted);
             if (exhausted === 5) {
               close();
