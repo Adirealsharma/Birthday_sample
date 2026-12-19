@@ -1,0 +1,232 @@
+.wing {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+  --trim: clamp(6px, 1.1vw, 16px);
+  --gold: #ffd692;
+}
+.left-panel {
+  left: 0;
+}
+.right-panel {
+  right: 0;
+}
+.drape {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  background:
+    linear-gradient(
+      180deg,
+      #4015279c,
+      transparent 36%,
+      #83243d0d 65%,
+      #43102b69
+    ),
+    repeating-linear-gradient(
+      94deg,
+      #752740,
+      #98354c 3%,
+      #c45668 8%,
+      #e18488 11%,
+      #db7280 13%,
+      #a83e54 18%,
+      #752740 21%
+    );
+  box-shadow: 0 0 28px #6b26363d;
+}
+.right-panel .drape {
+  transform-origin: right center;
+  background-position: center;
+  background-size: 110% 100%;
+}
+.drape:active {
+  cursor: grabbing;
+}
+.wing[data-open="true"] .drape {
+  pointer-events: none;
+}
+.drape > * {
+  position: absolute;
+  pointer-events: none;
+}
+.drape:before,
+.drape:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.drape:before {
+  background: url("../assets/paper.svg");
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+}
+.drape:after {
+  bottom: 5.5%;
+  top: auto;
+  height: 13px;
+  border-block: 2px solid #ffdc98bb;
+  background: radial-gradient(circle, #ffe7ad 1.5px, transparent 2px) center /
+    13px 9px;
+}
+.pleats {
+  inset: 0 5%;
+  background: repeating-linear-gradient(
+    88deg,
+    #400e2980,
+    transparent 4%,
+    #ffc19a52 6%,
+    transparent 9%,
+    #400e2980 12%
+  );
+}
+.swag {
+  transform-origin: top;
+  inset: 0 0 auto;
+  height: 25%;
+  border-radius: 0 0 49% 52% / 0 0 68% 65%;
+  background: repeating-radial-gradient(
+    ellipse 77% 136% at 50% -54%,
+    #812941,
+    #c9506b 9%,
+    #ed9195 13%,
+    #cf5b6b 17%,
+    #812941 24%
+  );
+  box-shadow:
+    0 4px #ffc87a,
+    0 7px #a34f43,
+    0 9px #ffdf99,
+    0 21px 28px #3d0b2673;
+}
+.braid {
+  inset: 0 0 0 auto;
+  width: var(--trim);
+  background: linear-gradient(
+    90deg,
+    #ae5c46,
+    #ffd697 38%,
+    #ffedba 78%,
+    #dd9049
+  );
+  box-shadow:
+    0 0 12px #ffbf64,
+    0 0 40px 6px #ffdc89b8;
+}
+.right-panel .braid {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+.left-panel .cord {
+  right: 0;
+}
+.right-panel .cord {
+  left: 0;
+}
+.cord {
+  transform-origin: top;
+  position: absolute;
+  top: 0;
+  height: 45%;
+  width: clamp(72px, 9vw, 134px);
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  color: #fff0c2;
+}
+.cord:before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 4px;
+  background: repeating-linear-gradient(
+    35deg,
+    #bb704a,
+    #ffe4a5 3px,
+    #f6ba68 5px
+  );
+  box-shadow: 2px 0 3px #6d183a85;
+}
+.tassel {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translateY(50%);
+  filter: drop-shadow(0 4px 3px #55142766);
+}
+.tassel svg:first-child {
+  color: #ffecb8;
+  filter: drop-shadow(0 2px #a9573e);
+}
+.tassel svg + svg {
+  position: absolute;
+  color: var(--gold);
+  animation: urge 2.5s ease-in-out infinite;
+}
+.left-panel .tassel svg + svg {
+  right: 110%;
+  --urge: -8px;
+}
+.right-panel .tassel svg + svg {
+  left: 110%;
+  --urge: 8px;
+}
+@keyframes urge {
+  50% {
+    translate: var(--urge) 0;
+  }
+}
+.curtain-note,
+.open-curtains {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-wrap: balance;
+}
+.curtain-note {
+  pointer-events: none;
+  user-select: none;
+  margin: 0;
+  top: 56%;
+  width: max-content;
+  max-width: 88%;
+  color: #fff3d8;
+  background: #702039e8;
+  border: 1px solid #ffd49396;
+  padding: 12px 24px;
+  border-radius: 42px;
+  box-shadow: 0 6px 22px #6412294d;
+  font:
+    500 clamp(18px, 2.15vw, 27px)/1.28 Fraunces,
+    serif;
+}
+.open-curtains {
+  bottom: max(10svh, 36px);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+  background: #fff4decf;
+  border: 1px solid #ffe6b4;
+  border-radius: 32px;
+  color: #70293e;
+}
+.open-curtains:hover {
+  background: #fff2d3;
+}
+.open-curtains:focus-visible {
+  outline-color: #ffebaf;
+}

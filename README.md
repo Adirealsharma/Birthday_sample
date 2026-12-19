@@ -51,17 +51,21 @@ For device QA, try Android Chrome and iPhone Safari with both allowed and denied
 - The fonts are bundled locally via Fontsource.
 - Use the motion control to simplify animations or pause the game. The system reduced-motion preference skips decorative sequences. Move the basket with touch, mouse or arrow keys. You can skip the game and open gifts in any order. All three gifts unlock the cake.
 
+## Curtain gestures
+
+Pull each golden heart outward or drag both at once. Release past 65% of travel to leave a panel open. The keyboard-accessible **Open the curtains** button opens both. The lights, greeting and soundtrack wait for both panels. Run `npm test -- curtains.spec.ts` for gesture coverage. On phones, check simultaneous dragging in Safari and Chrome, including lifting one finger before the other.
+
 ## Verify changes
 
 ```powershell
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run lint
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-Use `npm run check` for lint, type checking, build and all browser tests. `npm test` builds once and runs Playwright against a temporary production preview on port 5188. Keep that port free. The tests use Chromium and write screenshots to `test-results/`. Run individual suites with `npm test -- layout.spec.ts`, `npm test -- cover.spec.ts` or `npm test -- cake.spec.ts`. Check the wrap of custom messages on a real phone as well.
+Use `npm run check` for lint, type checking, build and all browser tests. `npm test` builds once and runs Playwright against a temporary production preview on port 5188. Keep that port free. The tests use Chromium and WebKit and write screenshots to `test-results/`. Run individual suites with `npm test -- layout.spec.ts`, `npm test -- cover.spec.ts` or `npm test -- cake.spec.ts`. Check the wrap of custom messages on a real phone as well.
 
 ## Deploy to Vercel
 

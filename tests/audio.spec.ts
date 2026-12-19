@@ -54,7 +54,24 @@ for (const missing of [false, true]) {
       await press("Open the letter");
       await press("See my surprise");
       await expect.poll(loops).toHaveLength(1);
-      await press("Open the curtains");
+      if (!missing) {
+        await page.locator(".curtain-note").waitFor();
+        const { width, height } = page.viewportSize()!;
+        await page.mouse.move(width * 0.44, height * 0.45);
+        await page.mouse.down();
+        await page.mouse.move(width * 0.035, height * 0.45, { steps: 5 });
+        await page.mouse.up();
+        await expect(page.locator(".left-panel")).toHaveAttribute(
+          "data-open",
+          "true",
+        );
+        await page.mouse.move(width * 0.56, height * 0.45);
+        await page.mouse.down();
+        await page.mouse.move(width * 0.96, height * 0.45, { steps: 5 });
+        expect(await loops()).toHaveLength(1);
+        expect(await page.evaluate(() => window.cues.length)).toBe(2);
+        await page.mouse.up();
+      } else await press("Open the curtains");
       await expect
         .poll(() => page.evaluate(() => window.cues.length))
         .toBe(missing ? 2 : 3);

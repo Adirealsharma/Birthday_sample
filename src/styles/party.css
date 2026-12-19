@@ -97,7 +97,6 @@
   animation: swing 2.7s ease-in-out alternate infinite;
 }
 .salute,
-.guest,
 .invitation {
   opacity: 0;
 }
@@ -171,94 +170,17 @@
   padding: 12px 24px;
 }
 .shade,
-.party canvas,
-.drape {
+.party canvas {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 .shade {
-  background: #542935bf;
+  background: radial-gradient(ellipse at 50% 58%, #ffdb7e52, #63243dc7 86%);
 }
 .party canvas {
   width: 100%;
   height: 100%;
-}
-.drape {
-  width: 49.8%;
-  transform-origin: left;
-  background:
-    linear-gradient(#52243852, transparent 33%, #5b1e3659),
-    repeating-linear-gradient(
-      95deg,
-      #8e3b50,
-      #c35e70 6%,
-      #e99093 10%,
-      #cc6574 14%,
-      #91344c 18%
-    );
-  box-shadow:
-    inset -6px 0 #ffe1a5,
-    inset -11px 0 #bf7854,
-    inset -20px 0 #ec9b87,
-    5px 0 45px 9px #ffde90;
-}
-.right-panel {
-  left: auto;
-  right: 0;
-  transform-origin: right;
-  box-shadow:
-    inset 6px 0 #ffe1a5,
-    inset 11px 0 #bf7854,
-    inset 20px 0 #ec9b87,
-    -5px 0 45px 9px #ffde90;
-}
-.drape:before {
-  content: "";
-  display: block;
-  height: 24%;
-  background: repeating-radial-gradient(
-    ellipse 92% 110% at 50% -40%,
-    #a8465c,
-    #e88c8e 14%,
-    #ad485c 22%
-  );
-  border-radius: 0 0 49% 49%;
-  box-shadow:
-    0 6px #ffdb97,
-    0 10px #af6652,
-    0 20px 26px #57203966;
-}
-.drape:after {
-  content: "";
-  position: absolute;
-  bottom: 5%;
-  left: 0;
-  width: 100%;
-  border-bottom: 7px double #ffd79b;
-}
-.pull {
-  position: absolute;
-  top: 46%;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  background: #fff1d5;
-  box-shadow:
-    0 0 0 4px #f6ce8c,
-    0 8px 16px #69273666;
-  border: 2px dashed #ce9462;
-  border-radius: 48px;
-  padding: 18px 28px;
-  font:
-    600 clamp(19px, 3svh, 32px) Fraunces,
-    serif;
-}
-.pull svg {
-  margin-top: -55px;
-  color: #a95f45;
-  filter: drop-shadow(0 3px 1px #8e4126);
-  animation: pulse 2.8s infinite;
 }
 .party .skip {
   z-index: 10;

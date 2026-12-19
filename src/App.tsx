@@ -7,7 +7,7 @@ import "./styles/story.css";
 import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import { Still } from "./hooks/useStill";
-import Celebration from "./scenes/Celebration";
+const Celebration = lazy(() => import("./scenes/Celebration"));
 const ChocolateCatcher = lazy(() => import("./scenes/ChocolateCatcher"));
 const Gifts = lazy(() => import("./scenes/Gifts"));
 import Scene from "./components/Scene";
@@ -57,7 +57,9 @@ export default function App() {
             ) : chapter === "envelope" ? (
               <Envelope next={() => setChapter("birthday")} />
             ) : chapter === "birthday" ? (
-              <Celebration next={() => setChapter("game")} />
+              <Suspense fallback={<span aria-busy="true" />}>
+                <Celebration next={() => setChapter("game")} />
+              </Suspense>
             ) : chapter === "game" ? (
               <Suspense fallback={<span aria-busy="true" />}>
                 <ChocolateCatcher

@@ -143,6 +143,7 @@ export const birthdayConfig = {
   compliments: ["You make ordinary days feel special."],
   messages: {
     wish: "I hope today brings you as many smiles as you bring to the people around you.",
+    curtains: "Pull the curtains apart for your surprise!",
     invite: "Want to play a little game with me?",
     psst: "Psst... someone left a little surprise for you!",
     delivery: "Special delivery for Daabbiii.",

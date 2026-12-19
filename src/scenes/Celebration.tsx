@@ -1,7 +1,8 @@
 import { useAudio } from "../hooks/useAudio";
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { Heart, ArrowRight } from "lucide-react";
+import Curtains from "../components/Curtains";
+import { ArrowRight } from "lucide-react";
 import { birthdayConfig as config } from "../config/birthdayConfig";
 import { Lights, Decorations } from "../assets/PartyArt";
 import { Pettable } from "../components/Surprises";
@@ -35,35 +36,31 @@ export default function Celebration({ next }: { next: () => void }) {
     const find = (s: string) => root.querySelectorAll(s);
     start((t) =>
       t
-        .to(find(".pull"), { y: 25, opacity: 0, duration: 0.35 })
-        .to(
-          find(".drape"),
-          { scaleX: 0.055, duration: 1.85, ease: "power3.inOut" },
-          0.24,
-        )
-        .to(find(".shade"), { opacity: 0, duration: 1.5 }, 0.68)
         .to(
           find(".garland i"),
           { opacity: 1, duration: 0.15, stagger: 0.045 },
-          0.94,
+          0,
         )
         .fromTo(
           find(".salute"),
           { y: -28, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.83 },
-          1.46,
+          0.45,
         )
         .fromTo(
           find(".guest"),
-          { xPercent: -170, rotation: -15, opacity: 0 },
+          { y: 0, rotation: 0, scale: 1 },
           {
-            xPercent: 0,
-            rotation: 0,
+            y: -12,
+            scale: 1.045,
+            rotation: -4,
             opacity: 1,
-            duration: 1,
-            ease: "back.out(1.25)",
+            duration: 0.32,
+            yoyo: true,
+            repeat: 1,
+            ease: "power2.out",
           },
-          2.12,
+          0.92,
         )
         .call(
           () => {
@@ -72,6 +69,17 @@ export default function Celebration({ next }: { next: () => void }) {
               root.querySelector("canvas")!,
               { resize: true },
             ));
+            void fire({
+              particleCount: 14,
+              shapes: ["star"],
+              spread: 100,
+              origin: { x: 0.5, y: 0.56 },
+              colors: ["#ffe396", "#fffde2"],
+              startVelocity: 28,
+              ticks: 100,
+              gravity: 0.72,
+              disableForReducedMotion: true,
+            });
             for (const left of [true, false])
               void fire({
                 particleCount: innerWidth < 600 ? 36 : 68,
@@ -87,9 +95,9 @@ export default function Celebration({ next }: { next: () => void }) {
               });
           },
           [],
-          3,
+          1.32,
         )
-        .to(find(".invitation"), { opacity: 1, y: 0, duration: 0.54 }, 4.36),
+        .to(find(".invitation"), { opacity: 1, y: 0, duration: 0.54 }, 2.67),
     );
   }
   return (
@@ -111,7 +119,11 @@ export default function Celebration({ next }: { next: () => void }) {
         <p>{config.messages.wish}</p>
       </div>
       <div className="guest" aria-hidden={!ready}>
-        <Pettable pose="celebrate" disabled={!ready} eggs={eggs} />
+        <Pettable
+          pose={playing || ready ? "celebrate" : "bounce"}
+          disabled={!ready}
+          eggs={eggs}
+        />
       </div>
       <div className="invitation" aria-hidden={!ready}>
         <p aria-live="polite">{eggs.message ?? config.messages.invite}</p>
@@ -131,16 +143,8 @@ export default function Celebration({ next }: { next: () => void }) {
           {config.messages.wish} {config.messages.invite}
         </span>
       )}
-      <div className="shade" />
-      <div className="drape left-panel" />
-      <div className="drape right-panel" />
+      <Curtains onReveal={reveal} />
       <canvas aria-hidden />
-      {!ready && (
-        <button className="pull" autoFocus disabled={playing} onClick={reveal}>
-          <Heart fill="#ffd489" size={56} strokeWidth={1.3} />
-          Open the curtains
-        </button>
-      )}
       {playing && (
         <button
           autoFocus
