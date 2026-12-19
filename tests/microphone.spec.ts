@@ -96,6 +96,20 @@ for (const mode of [
       };
     }, mode);
     await cake(page);
+    if (mode === "soft") {
+      await page.evaluate(() => {
+        window.loops = [];
+        const start = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          if (this.loop && this.context !== window.generator)
+            window.loops.push(args[1] ?? 0);
+          start.apply(this, args);
+        };
+      });
+      await page.getByLabel(config.audio.enable).tap();
+      await expect.poll(() => page.evaluate(() => window.loops)).toEqual([0]);
+      await page.waitForTimeout(450);
+    }
     expect(await page.evaluate(() => window.requests)).toBe(0);
     const track = () =>
       page.evaluate(() => window.capture.getAudioTracks()[0].readyState);
@@ -113,6 +127,18 @@ for (const mode of [
       }, mode);
       await expect(page.locator(".spent")).toHaveCount(5, { timeout: 3600 });
       expect(await track()).toBe("ended");
+      if (mode === "soft") {
+        await expect
+          .poll(() => page.evaluate(() => window.loops))
+          .toEqual([0, 0]);
+        await page.getByText(copy.read).click();
+        await expect
+          .poll(() => page.evaluate(() => window.loops[2]))
+          .toBeGreaterThan(0.3);
+        await expect(page.getByText(config.senderName)).toBeVisible();
+        expect(errors).toEqual([]);
+        return;
+      }
       await page.getByText(copy.relight).click();
     }
     if (mode === "listen") {
@@ -169,7 +195,7 @@ for (const mode of [
   });
 }
 
-test("native virtual microphone releases capture and restores soundtrack", async ({
+test("native virtual microphone stops before the birthday song", async ({
   baseURL,
 }) => {
   test.setTimeout(70000);
@@ -215,7 +241,7 @@ test("native virtual microphone releases capture and restores soundtrack", async
     expect(await state()).toBe("live");
     await page.getByText(copy.blow).tap();
     await expect.poll(state).toBe("ended");
-    await expect.poll(level).toBeCloseTo(config.audio.musicVolume);
+    await expect.poll(level).toBeCloseTo(config.audio.birthdayVolume);
     await expect(page.getByText(copy.blessing)).toBeVisible();
   } finally {
     await browser.close();

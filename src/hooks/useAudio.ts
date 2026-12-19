@@ -1,8 +1,8 @@
 import { createContext, useContext } from "react";
-import type { Effect } from "../audio/player";
+import type { Effect, CakeMusic } from "../audio/player";
 export const SoundContext = createContext<{
   enabled: boolean;
-  setListening: (active: boolean) => void;
+  setCakeMusic: (mode: CakeMusic) => void;
   toggle: () => void;
   playEffect: (name: Effect) => void;
   beginBirthday: () => void;

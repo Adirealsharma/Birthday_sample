@@ -21,7 +21,7 @@ export function useBlowing(
   room: RefObject<HTMLDivElement | null>,
   finish: () => void,
 ) {
-  const { setListening } = useAudio();
+  const { setCakeMusic } = useAudio();
   const onComplete = useRef(finish);
   useLayoutEffect(() => {
     onComplete.current = finish;
@@ -74,7 +74,6 @@ export function useBlowing(
       if (ctx) void ctx.close().catch(() => {});
       room.current?.style.removeProperty("--wind");
       room.current?.style.removeProperty("--mic-level");
-      setListening(false);
     }
     function fail(reason: Status) {
       if (closed) return;
@@ -83,7 +82,7 @@ export function useBlowing(
     }
     cleanup.current = close;
     setStatus("asking");
-    setListening(true);
+    setCakeMusic("waiting");
     try {
       const context = (ctx = new AudioContext());
       // Both calls originate in the button gesture, including on mobile Safari.

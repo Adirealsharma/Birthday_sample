@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { SoundContext } from "../hooks/useAudio";
-import { createPlayer } from "../audio/player";
+import { createPlayer, type CakeMusic } from "../audio/player";
 import { birthdayConfig } from "../config/birthdayConfig";
 const settings = birthdayConfig.audio;
 function preference() {
@@ -24,12 +24,15 @@ export default function AudioProvider({
   children: ReactNode;
 }) {
   const player = useRef<ReturnType<typeof createPlayer> | null>(null);
-  const listening = useRef(false);
+  const cakeMusic = useRef<CakeMusic>("story");
   const revealed = useRef(false);
   const [enabled, setEnabled] = useState(preference);
   const [error, setError] = useState(false);
   useLayoutEffect(() => {
-    if (chapter === "cottage") revealed.current = false;
+    if (chapter === "cottage") {
+      revealed.current = false;
+      cakeMusic.current = "story";
+    }
     player.current?.visit(chapter);
   }, [chapter]);
   useEffect(
@@ -45,7 +48,7 @@ export default function AudioProvider({
         const audio = createPlayer();
         player.current = audio;
         audio.visit(chapter);
-        audio.setListening(listening.current);
+        audio.setCakeMusic(cakeMusic.current);
         if (revealed.current) audio.reveal();
       }
       const audio = player.current;
@@ -91,9 +94,9 @@ export default function AudioProvider({
       value={{
         enabled,
         toggle,
-        setListening: (active) => {
-          listening.current = active;
-          player.current?.setListening(active);
+        setCakeMusic: (mode) => {
+          cakeMusic.current = mode;
+          player.current?.setCakeMusic(mode);
         },
         playEffect: (name) => {
           void player.current?.effect(name);

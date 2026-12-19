@@ -31,11 +31,12 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
   useEffect(() => {
     if (still) burst.current?.reset();
   }, [still]);
-  const { playEffect } = useAudio();
+  const { playEffect, setCakeMusic } = useAudio();
   const mic = useBlowing(room, () => wish(false));
   function wish(manual: boolean) {
     if (playing) return;
     if (manual) {
+      setCakeMusic("waiting");
       mic.stop();
       playEffect("blow");
     }
@@ -51,6 +52,7 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
         .to(find(".nightfall"), { opacity: 0, duration: 0.8 }, dark + 0.72)
         .call(
           () => {
+            setCakeMusic("celebration");
             if (still || t.progress() === 1) return;
             setPhase("clap");
             const fire = (burst.current = confetti.create(
@@ -79,9 +81,9 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
             });
           },
           [],
-          1.6,
+          dark + 0.18,
         )
-        .call(() => setPhase("cheer"), [], 2.58)
+        .call(() => setPhase("cheer"), [], dark + 1.16)
         .to(find(".wish-title"), { opacity: 0, duration: 0.3 }, 2.96);
     });
   }
@@ -110,11 +112,24 @@ function Wish({ next, relight }: { next: () => void; relight: () => void }) {
       <div className="wish-actions">
         {done ? (
           <>
-            <button className="hello rounded-full" autoFocus onClick={next}>
+            <button
+              className="hello rounded-full"
+              autoFocus
+              onClick={() => {
+                setCakeMusic("reading");
+                next();
+              }}
+            >
               <Mail size={20} />
               {copy.read}
             </button>
-            <button className="relight" onClick={relight}>
+            <button
+              className="relight"
+              onClick={() => {
+                setCakeMusic("waiting");
+                relight();
+              }}
+            >
               <RotateCcw size={16} />
               {copy.relight}
             </button>
