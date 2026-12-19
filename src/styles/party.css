@@ -1,0 +1,348 @@
+.scene:has(.party) {
+  padding: 0;
+}
+.party {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse, #fff9df 12%, transparent 78%),
+    repeating-linear-gradient(90deg, #ffddb8 0 32px, #ffdfc5 32px 65px);
+  padding: max(14svh, 85px) 0 3svh;
+}
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 29%;
+  background: repeating-linear-gradient(#c48960 0 2px, #ebbc8e 3px 6svh);
+  border-top: 12px double #b97c5e;
+  z-index: -2;
+}
+.floor:before {
+  content: "";
+  position: absolute;
+  inset: 6% 18%;
+  background: #f7cac3;
+  border-radius: 50%;
+  border: 8px double #ffecd2;
+  box-shadow: 0 6px #bb795c60;
+}
+.garland {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 10svh;
+}
+.garland > svg {
+  width: 100%;
+  height: 100%;
+}
+.garland i {
+  position: absolute;
+  opacity: 0;
+  background: #fffbd6;
+  width: clamp(8px, 1vw, 17px);
+  aspect-ratio: 0.8;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px 3px #ffdb78,
+    0 0 22px 10px #fff9b6;
+  translate: -50% 0;
+  animation: twinkle 2.5s infinite alternate;
+}
+.garland span {
+  display: flex;
+  position: absolute;
+  top: 0;
+  align-items: center;
+  flex-direction: column;
+  transform-origin: top;
+  animation: swing 4.2s infinite alternate ease-in-out;
+  color: #b37550;
+}
+.garland span:before {
+  content: "";
+  height: 12svh;
+  border-left: 1px solid;
+}
+.garland span:nth-last-child(2):before,
+.garland span:nth-last-child(3):before {
+  height: 10svh;
+}
+.decor {
+  position: absolute;
+  bottom: 12%;
+  width: min(26vw, 38svh);
+  z-index: -1;
+}
+.west {
+  left: 2%;
+}
+.east {
+  right: 2%;
+  transform: scaleX(-1);
+}
+.orb {
+  animation: float-up 4s ease-in-out alternate infinite;
+}
+.tail {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: swing 2.7s ease-in-out alternate infinite;
+}
+.salute,
+.guest,
+.invitation {
+  opacity: 0;
+}
+.salute {
+  width: min(58vw, 840px);
+  overflow-wrap: anywhere;
+}
+.salute h1 {
+  font-size: clamp(30px, min(5vw, 7.6svh), 82px);
+}
+.salute span {
+  display: inline-block;
+  background: #fff5d9;
+  border-block: 2px dashed #cc846e;
+  box-shadow:
+    0 0 0 6px #fff5d9,
+    0 9px 10px #a75a4830;
+  position: relative;
+  padding: 0.11em 0.43em 0.17em;
+  transform: rotate(-2deg);
+}
+.salute span:before,
+.salute span:after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  width: 14%;
+  height: 104%;
+  background: #e99691;
+  left: -15%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26% 50%);
+}
+.salute span:after {
+  left: 101%;
+  transform: scaleX(-1);
+}
+.salute em {
+  font-size: 1.17em;
+  margin-top: 0.16em;
+}
+.salute p {
+  margin: 0.55em auto;
+  width: min(92%, 31em);
+  font-size: clamp(16px, 2.45svh, 24px);
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.guest {
+  width: min(33svh, 44vw);
+  min-width: 146px;
+}
+.invitation {
+  min-height: 104px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+}
+.invitation p {
+  margin: 0;
+  padding: 7px 18px;
+  background: var(--cream);
+  border-radius: 28px;
+  box-shadow: 0 3px 5px #ad725335;
+  font-size: clamp(15px, 2.15svh, 21px);
+}
+.invitation .hello {
+  background: #a94f59;
+  color: #fff9e9;
+  box-shadow: 0 4px #843c43;
+  padding: 12px 24px;
+}
+.shade,
+.party canvas,
+.drape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.shade {
+  background: #542935bf;
+}
+.party canvas {
+  width: 100%;
+  height: 100%;
+}
+.drape {
+  width: 49.8%;
+  transform-origin: left;
+  background:
+    linear-gradient(#52243852, transparent 33%, #5b1e3659),
+    repeating-linear-gradient(
+      95deg,
+      #8e3b50,
+      #c35e70 6%,
+      #e99093 10%,
+      #cc6574 14%,
+      #91344c 18%
+    );
+  box-shadow:
+    inset -6px 0 #ffe1a5,
+    inset -11px 0 #bf7854,
+    inset -20px 0 #ec9b87,
+    5px 0 45px 9px #ffde90;
+}
+.right-panel {
+  left: auto;
+  right: 0;
+  transform-origin: right;
+  box-shadow:
+    inset 6px 0 #ffe1a5,
+    inset 11px 0 #bf7854,
+    inset 20px 0 #ec9b87,
+    -5px 0 45px 9px #ffde90;
+}
+.drape:before {
+  content: "";
+  display: block;
+  height: 24%;
+  background: repeating-radial-gradient(
+    ellipse 92% 110% at 50% -40%,
+    #a8465c,
+    #e88c8e 14%,
+    #ad485c 22%
+  );
+  border-radius: 0 0 49% 49%;
+  box-shadow:
+    0 6px #ffdb97,
+    0 10px #af6652,
+    0 20px 26px #57203966;
+}
+.drape:after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  width: 100%;
+  border-bottom: 7px double #ffd79b;
+}
+.pull {
+  position: absolute;
+  top: 46%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  background: #fff1d5;
+  box-shadow:
+    0 0 0 4px #f6ce8c,
+    0 8px 16px #69273666;
+  border: 2px dashed #ce9462;
+  border-radius: 48px;
+  padding: 18px 28px;
+  font:
+    600 clamp(19px, 3svh, 32px) Fraunces,
+    serif;
+}
+.pull svg {
+  margin-top: -55px;
+  color: #a95f45;
+  filter: drop-shadow(0 3px 1px #8e4126);
+  animation: pulse 2.8s infinite;
+}
+.party .skip {
+  z-index: 10;
+}
+.game-title {
+  font-size: clamp(30px, 6vw, 68px);
+  margin-bottom: 16px;
+}
+.field {
+  width: min(88vw, 800px);
+  height: 50svh;
+  position: relative;
+}
+.coach {
+  position: absolute;
+  width: min(32vw, 22svh);
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+}
+.catch {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 6px;
+}
+.catch svg {
+  animation: drift 1.6s infinite alternate ease-in-out;
+}
+@keyframes twinkle {
+  to {
+    filter: brightness(0.93) saturate(1.5);
+  }
+}
+@keyframes swing {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+@keyframes float-up {
+  to {
+    translate: 0 -14px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .salute {
+    width: 88vw;
+  }
+  .salute h1 {
+    font-size: min(8.3vw, 6.8svh);
+  }
+  .decor {
+    bottom: 24%;
+    width: 31vw;
+  }
+  .west {
+    left: -5%;
+  }
+  .east {
+    right: -5%;
+  }
+  .floor:before {
+    inset: 8% 5%;
+  }
+  .guest {
+    width: min(48vw, 30svh);
+  }
+  .invitation {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 850px) and (min-width: 540px) {
+  .party .decor {
+    width: 24vw;
+    bottom: 20%;
+  }
+  .salute p {
+    width: 78%;
+  }
+}
+@media (max-width: 500px) {
+  .salute p {
+    font-size: clamp(16px, 4.4vw, 19px);
+  }
+}

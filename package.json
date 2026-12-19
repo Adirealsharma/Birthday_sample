@@ -1,0 +1,42 @@
+{
+  "name": "birthday-surprise",
+  "version": "1.0.0",
+  "description": "A Little Surprise for You — an illustrated birthday story",
+  "scripts": {
+    "test": "npm run build && playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint --deny-warnings src tests vite.config.ts playwright.config.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/nunito": "^5.3.1",
+    "canvas-confetti": "^1.9.4",
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

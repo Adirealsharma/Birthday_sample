@@ -1,0 +1,381 @@
+.scene:has(.closing) {
+  padding: 0;
+}
+.closing {
+  width: 100%;
+}
+.closing button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.stationery {
+  min-height: 100svh;
+  padding: 70px 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 32px;
+  perspective: 1300px;
+  background:
+    radial-gradient(ellipse, #fff7da, transparent 80%),
+    repeating-linear-gradient(
+      90deg,
+      #fbe2cf 0 2px,
+      #f5d7c5 2px 4px,
+      #fbe1cd 4px 35px
+    );
+}
+.personal-letter {
+  position: relative;
+  width: min(89vw, 680px);
+  padding: clamp(36px, 7vw, 74px);
+  outline: 1.5px dashed var(--caramel);
+  outline-offset: -14px;
+  border-radius: 6px;
+  box-shadow:
+    0 15px 40px #97574133,
+    0 2px 3px #98533533;
+  background:
+    linear-gradient(
+      transparent 49%,
+      #b7734820 50%,
+      #fffaf17a 50.5%,
+      transparent 52%
+    ),
+    linear-gradient(#fffcf1e5, #fff9ece5), url("../assets/paper.svg");
+  text-align: left;
+  overflow-wrap: anywhere;
+  transform-origin: center;
+  animation: unfold 0.72s ease-out;
+}
+.personal-letter .sprig {
+  position: absolute;
+  width: 23%;
+  top: 0;
+  left: 0;
+}
+.personal-letter .sprig:nth-child(2) {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+.post-bear {
+  width: clamp(92px, 15svh, 140px);
+  margin: -10px auto 6px;
+}
+.personal-letter h1,
+.personal-letter p,
+.personal-letter footer {
+  font:
+    500 clamp(25px, 3.6svh, 33px)/1.36 Caveat,
+    cursive;
+  letter-spacing: 0;
+  animation: ink 0.5s 0.25s backwards;
+}
+.personal-letter h1 {
+  font-size: clamp(34px, 5svh, 46px);
+}
+.personal-letter p {
+  margin: 1em 0;
+  white-space: pre-line;
+}
+.personal-letter footer {
+  color: #a34b54;
+  text-align: right;
+  padding: 0 5% 1em;
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: rotateX(37deg) scaleY(0.82);
+    clip-path: inset(35% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-12%);
+  }
+}
+.night {
+  position: relative;
+  min-height: max(100svh, 680px);
+  color: #fff5e9;
+  background:
+    radial-gradient(ellipse at 70% 100%, #ffc49f88, transparent 49%),
+    linear-gradient(#242041, #514079 49%, #ad80ac 79%, #f8b998);
+  isolation: isolate;
+  padding: clamp(78px, 10svh, 140px) 0 max(38svh, 275px);
+}
+.evening {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.evening i {
+  position: absolute;
+  aspect-ratio: 1;
+  background: #fff8d6;
+  box-shadow: 0 0 7px #ffe9a3;
+  border-radius: 50%;
+  animation: starlight 4s alternate infinite ease-in-out;
+}
+@keyframes starlight {
+  from {
+    opacity: 0.29;
+  }
+  to {
+    opacity: 0.94;
+  }
+}
+.crescent {
+  width: min(10vw, 13svh);
+  position: absolute;
+  right: 9%;
+  top: 12%;
+  filter: drop-shadow(0 0 28px #ffe2ad88);
+}
+.meadow {
+  position: absolute;
+  width: 100%;
+  height: 35%;
+  bottom: 0;
+}
+.wish-tree {
+  position: absolute;
+  width: min(40vw, 63svh);
+  left: 0;
+  bottom: 10%;
+  overflow: visible;
+}
+.tiny-lamp {
+  filter: drop-shadow(0 0 16px #ffaf62);
+  animation: twinkle 3s infinite alternate;
+}
+.night h1 {
+  margin: auto;
+  max-width: min(63vw, 17em);
+  font-size: clamp(31px, min(4.6vw, 6svh), 74px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.night header p {
+  margin: 10px auto 0;
+  color: #ffe3a9;
+  font:
+    500 italic clamp(23px, 4svh, 47px) Fraunces,
+    serif;
+  overflow-wrap: anywhere;
+  animation: ink 0.85s 0.56s backwards;
+}
+.constellation {
+  position: relative;
+  width: min(51vw, 600px);
+  height: clamp(95px, 15svh, 170px);
+  margin: 2svh auto 0;
+}
+.constellation > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+}
+.constellation button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: #ffe2a0;
+}
+.constellation button svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 8px #ffc259);
+  transition: scale 0.3s;
+}
+.constellation button:is(:hover, [aria-pressed="true"]) svg {
+  scale: 1.23;
+  color: #fffcec;
+  filter: drop-shadow(0 0 9px #ffc965);
+}
+#star-note {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(48vw, 540px);
+  min-height: 3.6em;
+  margin: 0 auto;
+  font-size: clamp(17px, 2.45svh, 24px);
+  text-wrap: balance;
+  text-shadow: 0 2px 4px #32234d;
+}
+#star-note span {
+  animation: ink 0.36s both;
+}
+.goodnight {
+  position: absolute;
+  bottom: max(11%, 82px);
+  left: min(17vw, 26svh);
+  width: min(21vw, 25svh);
+}
+.goodnight .paw {
+  animation-delay: 1.4s;
+}
+.goodnight p {
+  position: absolute;
+  top: 18%;
+  left: 104%;
+  background: #fff5de;
+  color: #5d413e;
+  padding: 14px 21px;
+  border-radius: 26px;
+  width: 16em;
+  font-size: clamp(15px, 2.3svh, 22px);
+  box-shadow: 0 4px 15px #32244a42;
+  animation: ink 0.7s 1.4s backwards;
+}
+.goodnight p:before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 48%;
+  border-block: 9px solid transparent;
+  border-right: 13px solid #fff5de;
+}
+
+.night nav {
+  position: absolute;
+  bottom: 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.night nav button {
+  color: #fff4e6;
+  border: 1px solid #fff1e579;
+  background: #30254caa;
+  border-radius: 40px;
+  padding: 9px 19px;
+  font-size: 16px;
+}
+.night button:focus-visible {
+  outline-color: #ffe4a3;
+}
+.night nav button:hover {
+  background: #665486;
+}
+@media (max-width: 850px) {
+  .night {
+    padding-top: 88px;
+    padding-bottom: max(36svh, 238px);
+  }
+  .night h1 {
+    max-width: 87vw;
+    font-size: clamp(29px, 7.6vw, 43px);
+  }
+  .night header p {
+    font-size: clamp(22px, 5.5vw, 32px);
+  }
+  .crescent {
+    top: 7%;
+    right: 18%;
+    width: 34px;
+  }
+  .constellation {
+    width: 86vw;
+    height: clamp(100px, 14svh, 140px);
+  }
+  .constellation button {
+    width: 46px;
+    height: 46px;
+  }
+  .constellation button svg {
+    width: 26px;
+    height: 26px;
+  }
+  #star-note {
+    width: 88vw;
+  }
+  .wish-tree {
+    width: min(64vw, 32svh);
+    bottom: 11%;
+  }
+  .goodnight {
+    width: min(36vw, 20svh);
+    left: min(13vw, 9svh);
+    bottom: 11%;
+  }
+  .goodnight p {
+    width: min(47vw, 250px);
+    font-size: clamp(14px, 3.5vw, 18px);
+    padding: 12px;
+    left: 100%;
+    top: 12%;
+  }
+  .night nav {
+    gap: 8px;
+    bottom: 15px;
+  }
+  .night nav button {
+    font-size: clamp(13px, 3.5vw, 16px);
+    padding: 8px 11px;
+    gap: 6px;
+  }
+}
+@media (max-height: 660px) and (max-width: 850px) {
+  .night {
+    min-height: 100svh;
+    padding: 73px 0 204px;
+  }
+  .night h1 {
+    font-size: 26px;
+  }
+  .constellation {
+    height: 88px;
+  }
+  .goodnight {
+    bottom: 64px;
+  }
+  .wish-tree {
+    bottom: 63px;
+  }
+  .crescent {
+    top: 5%;
+  }
+}
+#star-note {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .night .crescent {
+    top: 24px;
+    right: 22%;
+  }
+  .night .goodnight p {
+    padding: 10px 8px;
+  }
+}
+@media (max-width: 850px) and (max-height: 660px) {
+  .night .wish-tree {
+    width: 27svh;
+  }
+  .night .goodnight p {
+    top: 0;
+  }
+}
+.closing h1[tabindex="-1"]:focus {
+  outline: none;
+}

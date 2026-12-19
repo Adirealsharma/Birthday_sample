@@ -1,0 +1,193 @@
+.scene:has(.wish-room) {
+  padding: 0;
+}
+.wish-room {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  width: 100%;
+  background: radial-gradient(
+    ellipse at 59% 58%,
+    #cd8061,
+    #874952 49%,
+    #47293d 98%
+  );
+  padding: max(14svh, 84px) 0 4svh;
+}
+.wish-room .garland i {
+  opacity: 1;
+}
+.wish-title {
+  font-size: clamp(34px, min(5vw, 6.3svh), 78px);
+  color: #fff2d6;
+  max-width: min(84%, 16em);
+  text-wrap: balance;
+  line-height: 1.1;
+  text-shadow: 0 3px 7px #511d2f80;
+}
+.done .wish-title {
+  animation: letter-arrives 0.66s ease-out;
+}
+.dessert {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: min(94vw, 93svh, 1000px);
+  margin: 1svh auto;
+}
+.shortcake {
+  width: 56%;
+  overflow: visible;
+}
+.cake-bear {
+  width: 44%;
+
+  transform-origin: bottom;
+}
+.cloth {
+  position: absolute;
+  inset: 72% -100vw -100vh;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, #fff6d951 0 28px, transparent 28px 56px),
+    repeating-linear-gradient(90deg, #fff8de57 0 28px, transparent 28px 56px),
+    #e6a29b;
+  border-top: 6px solid #ffdfb9;
+  box-shadow: 0 -10px 26px #4a1f333d;
+}
+.cloth:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+  width: min(98vw, 103svh);
+  height: clamp(86px, 19svh, 235px);
+  background: #fff1d4;
+  border-radius: 50%;
+  outline: 4px dotted #fff3db;
+  outline-offset: 4px;
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1s infinite alternate ease-in-out;
+}
+.wish-actions {
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 5px;
+}
+.wish-actions button,
+.cake-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.wish-actions .hello,
+.cake-link.hello {
+  background: #fff1d6;
+  box-shadow:
+    0 4px #9e5a4d,
+    0 9px 20px #69303933;
+}
+.wish-actions .hello svg,
+.cake-link.hello svg {
+  color: #aa4d55;
+}
+.wish-actions button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.relight {
+  min-height: 44px;
+  padding: 6px 16px;
+  background: #fff6e2ed;
+  border-radius: 28px;
+  font-size: 16px;
+}
+.cake-link {
+  margin-top: 28px;
+}
+.wish-room canvas,
+.nightfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.nightfall {
+  background: #200f29;
+  opacity: 0;
+}
+.clap .bear-arm {
+  animation: clapping 0.32s ease-in-out 3;
+  transform-origin: 76px 194px;
+}
+@keyframes clapping {
+  0%,
+  100% {
+    transform: rotate(23deg);
+  }
+  50% {
+    transform: translate(-13px, -3px) rotate(74deg);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: skewX(-3deg) scale(0.97, 1.03);
+  }
+  23% {
+    transform: skewX(6deg) scale(1.08, 0.88);
+  }
+  43% {
+    transform: skewX(-5deg) scale(0.9, 1.12);
+  }
+  72% {
+    transform: skewX(3deg) scale(1.03, 0.98);
+  }
+}
+@keyframes letter-arrives {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@media (max-width: 720px) {
+  .wish-room .garland span {
+    display: none;
+  }
+  .wish-title {
+    font-size: clamp(31px, 8.6vw, 48px);
+  }
+  .dessert {
+    margin: 4svh auto 3svh;
+    width: 99vw;
+  }
+  .wish-actions .hello {
+    font-size: 16px;
+    padding: 14px 22px;
+  }
+}
+.wish-title {
+  display: grid;
+  align-items: center;
+}
+.wish-title::before,
+.wish-title span {
+  grid-area: 1/1;
+}
+.wish-title::before {
+  content: attr(data-size);
+  visibility: hidden;
+}
